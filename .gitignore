@@ -1,0 +1,14 @@
+# secrets
+.env
+*.key
+# environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+# assignment material that stays local
+robot_runs.csv
+BRIEF.pdf
+*.pdf
+# local captures
+/local/

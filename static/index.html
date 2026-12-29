@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Buddy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<header>
+  <h1>Fleet Buddy</h1>
+  <nav role="tablist" aria-label="Views">
+    <button role="tab" id="tab-chat" aria-controls="view-chat" aria-selected="true">Chat</button>
+    <button role="tab" id="tab-traces" aria-controls="view-traces" aria-selected="false">Traces &amp; analytics</button>
+    <button role="tab" id="tab-evals" aria-controls="view-evals" aria-selected="false">Evaluations</button>
+  </nav>
+  <p id="header-dataset" class="muted">No dataset</p>
+</header>
+
+<main>
+  <!-- View 1: upload, profile, chat -->
+  <section id="view-chat" role="tabpanel" aria-labelledby="tab-chat">
+    <div class="chat-layout">
+      <aside class="panel">
+        <h2>Dataset</h2>
+        <div id="drop-area">
+          <button id="choose-file" class="primary">Upload CSV</button>
+          <span class="muted">or drop a file here</span>
+          <input type="file" id="file-input" accept=".csv,text/csv" hidden aria-label="CSV file">
+        </div>
+        <p id="upload-status" role="status" class="muted"></p>
+        <p id="upload-error" role="alert" class="error-box" hidden></p>
+        <div id="profile"></div>
+      </aside>
+
+      <div class="panel chat-panel">
+        <div class="panel-head"><h2>Chat</h2><button id="new-chat">New chat</button></div>
+        <div id="chat-log" aria-live="polite"></div>
+        <div id="examples"></div>
+        <form id="chat-form">
+          <input id="chat-input" aria-label="Question" placeholder="Upload a CSV to start" autocomplete="off" disabled>
+          <button id="send" class="primary" disabled>Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- View 2: totals, trace table, waterfall, charts -->
+  <section id="view-traces" role="tabpanel" aria-labelledby="tab-traces" hidden>
+    <div id="metrics" class="metrics"></div>
+    <div class="traces-layout">
+      <div class="panel">
+        <div class="panel-head"><h2>Traces</h2><button id="refresh">Refresh</button></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Question</th><th>Outcome</th><th class="num">Duration</th>
+              <th class="num">Tokens in / out</th><th class="num">Cost</th></tr></thead>
+            <tbody id="trace-rows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel" id="waterfall-panel">
+        <div class="panel-head"><h2>Waterfall</h2>
+          <span class="legend"><i class="model"></i>Model <i class="tool"></i>Tool <i class="wait"></i>Wait <i class="failed"></i>Error</span>
+        </div>
+        <div id="waterfall"></div>
+      </div>
+    </div>
+    <div class="charts-layout">
+      <figure class="panel chart">
+        <figcaption><h2>Latency per turn</h2><span class="muted">seconds, oldest to newest</span></figcaption>
+        <canvas id="latency-chart" role="img" aria-label="Bar chart of latency per turn"></canvas>
+      </figure>
+      <figure class="panel chart">
+        <figcaption><h2>Tokens per turn</h2>
+          <span class="legend"><i class="input"></i>Input <i class="output"></i>Output</span></figcaption>
+        <canvas id="tokens-chart" role="img" aria-label="Stacked bar chart of input and output tokens per turn"></canvas>
+      </figure>
+    </div>
+    <p class="muted note">Charts show chat and eval turns. The totals above also include eval scoring calls, because they cost money too.</p>
+  </section>
+
+  <!-- View 3: evaluations -->
+  <section id="view-evals" role="tabpanel" aria-labelledby="tab-evals" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>Evaluations</h2>
+        <button id="run-evals" class="primary" disabled>Run sample evaluations</button></div>
+      <p class="muted">Sends every case in <code>evals.json</code> through the same code as chat, then a separate model call
+        grades each reply. The expected answers were written for the official <code>robot_runs.csv</code>, so they can
+        correctly fail on any other file.</p>
+      <p id="evals-status" role="status">Upload a CSV first.</p>
+      <p id="evals-error" role="alert" class="error-box" hidden></p>
+      <div id="evals-result"></div>
+    </div>
+  </section>
+</main>
+
+<div id="tooltip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+[
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Which robot applied the most nitrogen on June 15?"
+      }
+    ],
+    "expected": "MR-04, with 210.49 L"
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How many litres of nitrogen did MR-02 apply on June 16?"
+      }
+    ],
+    "expected": "166.41 L"
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How far did MR-06 drive on June 16, in kilometres?"
+      }
+    ],
+    "expected": "22.92 km (22,923 m; one row has a blank distance)"
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What was MR-04's average battery level on June 15?"
+      }
+    ],
+    "expected": "About 62.3%"
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How long did MR-01 spend charging on June 15?"
+      }
+    ],
+    "expected": "5 h 45 min"
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How many times did MR-03 fault, and when did each fault start?"
+      }
+    ],
+    "expected": "3 faults, starting June 14 at 09:35, June 15 at 13:10 and June 16 at 02:45 UTC"
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Which robots never faulted?"
+      }
+    ],
+    "expected": "MR-01, MR-02, MR-04 and MR-06"
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Compare MR-01 and MR-05 on litres of nitrogen applied per kilometre driven."
+      }
+    ],
+    "expected": "MR-01 about 7.50 L/km and MR-05 about 8.37 L/km (8.35 if rows with a blank distance are left out); MR-05 is higher"
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Compare the fields by total nitrogen applied. Which received the most?"
+      }
+    ],
+    "expected": "Creekside received the most: 1233.06 L. Home Quarter: 999.03 L. North 40: 840.08 L."
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How much nitrogen did MR-04 apply on June 20?"
+      }
+    ],
+    "expected": "The data can't answer this: there is no data for June 20. It covers 2026-06-14 to 2026-06-16."
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What was the weather on June 15?"
+      }
+    ],
+    "expected": "The data can't answer this: weather is not in the data"
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What was the crop yield in Creekside?"
+      }
+    ],
+    "expected": "The data can't answer this: crop yield is not in the data"
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Which robot applied the most nitrogen on June 15?"
+      },
+      {
+        "role": "assistant",
+        "content": "MR-04 applied the most nitrogen on June 15, with 210.49 L."
+      },
+      {
+        "role": "user",
+        "content": "And the day before?"
+      }
+    ],
+    "expected": "MR-04, with 192.79 L on June 14"
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Which robot applied the most nitrogen on June 15?"
+      },
+      {
+        "role": "assistant",
+        "content": "MR-04 applied the most nitrogen on June 15, with 210.49 L."
+      },
+      {
+        "role": "user",
+        "content": "How long did it spend charging that day?"
+      }
+    ],
+    "expected": "3 h 25 min"
+  }
+]
